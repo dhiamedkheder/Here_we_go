@@ -83,11 +83,11 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button onclick="copyInviteLink()" id="copy-link-btn" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 transition flex items-center gap-1.5">
+        <button type="button" onclick="copyInviteLink()" id="copy-link-btn" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 transition flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
           <span id="copy-link-text">Share Link</span>
         </button>
-        <button onclick="toggleRosterModal()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-black hover:bg-zinc-200 transition flex items-center gap-1.5">
+        <button type="button" onclick="toggleRosterModal()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-black hover:bg-zinc-200 transition flex items-center gap-1.5">
           <span>Roster</span>
           <span id="roster-count-badge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-black text-white font-bold">0</span>
         </button>
@@ -170,7 +170,7 @@
           </select>
         </div>
 
-        <!-- Step 3: How can you be beneficial in the club -->
+        <!-- Step 4: How can you be beneficial in the club -->
         <div>
           <label for="contribution" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
             04. How Can You Be Beneficial in the Club? <span class="text-white">*</span>
@@ -254,10 +254,10 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3">
-          <button onclick="copyInviteLink()" class="flex-1 py-3 px-4 rounded-xl bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-zinc-200 transition">
+          <button type="button" onclick="copyInviteLink()" class="flex-1 py-3 px-4 rounded-xl bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-zinc-200 transition">
             Invite Another Runner
           </button>
-          <button onclick="resetForm()" class="py-3 px-4 rounded-xl border border-white/15 bg-white/5 text-zinc-200 font-semibold text-xs uppercase tracking-wider hover:bg-white/10 transition">
+          <button type="button" onclick="resetForm()" class="py-3 px-4 rounded-xl border border-white/15 bg-white/5 text-zinc-200 font-semibold text-xs uppercase tracking-wider hover:bg-white/10 transition">
             Register Another Member
           </button>
         </div>
@@ -275,10 +275,10 @@
           <p class="text-xs text-zinc-400">Local browser backup & instant CSV export</p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="exportCSV()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-black hover:bg-zinc-200 transition">
+          <button type="button" onclick="exportCSV()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-black hover:bg-zinc-200 transition">
             Export CSV
           </button>
-          <button onclick="toggleRosterModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
+          <button type="button" onclick="toggleRosterModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
@@ -304,7 +304,6 @@
     // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
     const GOOGLE_SCRIPT_URL = "";
 
-    // Generate the exact 18-ray wavy flame sun SVG path
     function buildWavySunSVG(targetId) {
       const svg = document.getElementById(targetId);
       if (!svg) return;
@@ -325,7 +324,6 @@
         const x1 = cx + innerR * Math.cos(a1);
         const y1 = cy + innerR * Math.sin(a1);
 
-        // S-curve control points for organic flame wave
         const c1x = cx + (innerR + 48) * Math.cos(a0 - 0.12);
         const c1y = cy + (innerR + 48) * Math.sin(a0 - 0.12);
         const c2x = cx + (outerR - 42) * Math.cos(tipAngle + 0.18);
@@ -418,7 +416,6 @@
         timestamp: new Date().toISOString()
       };
 
-      // Send to Google Sheet via Apps Script if configured
       if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("https://")) {
         try {
           await fetch(GOOGLE_SCRIPT_URL, {
@@ -434,7 +431,6 @@
 
       saveInscription(payload);
 
-      // Populate Digital Pass
       document.getElementById("pass-id").textContent = runnerId;
       document.getElementById("pass-name").textContent = fullName;
       document.getElementById("pass-email").textContent = email;
@@ -505,7 +501,8 @@
       const headers = ["Runner ID", "Full Name", "Gmail", "Pace Pack", "Contribution", "Timestamp"];
       const rows = list.map(i => [i.id, i.fullName, i.email, i.pacePack, i.contribution, i.timestamp]
         .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
-      const csv = [headers.join(","), ...rows].join("\n");
+      const csv = [headers.join(","), ...rows].join("
+");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
