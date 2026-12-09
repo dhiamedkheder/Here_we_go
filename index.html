@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HERE WE GO — Running Clan Inscription</title>
+  <meta name="description" content="Official inscription portal for the HERE WE GO Running Clan. Join the pack, share what you bring to the crew, and claim your runner pass." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050505',
+            surface: '#0E0E10',
+            borderline: '#1F1F23',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #050505;
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+    }
+    .brand-wordmark {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(20, 20, 23, 0.92) 0%, rgba(10, 10, 12, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9);
+    }
+    .sun-glow {
+      filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.16));
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-sun-slow {
+      animation: slowSpin 90s linear infinite;
+      transform-origin: 250px 250px;
+    }
+    .tag-pill.active {
+      background-color: #FFFFFF;
+      color: #050505;
+      border-color: #FFFFFF;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden selection:bg-white selection:text-black">
+
+  <!-- Background Watermark Sun -->
+  <div class="pointer-events-none fixed inset-0 flex items-center justify-center opacity-[0.03] overflow-hidden z-0">
+    <svg viewBox="0 0 500 500" class="w-[900px] h-[900px] max-w-none" id="bg-sun-svg"></svg>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="relative z-10 border-b border-white/10 bg-black/75 backdrop-blur-md sticky top-0">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-black border border-white/20 flex items-center justify-center overflow-hidden p-1">
+          <svg viewBox="0 0 500 500" class="w-full h-full" id="nav-sun-svg"></svg>
+        </div>
+        <span class="brand-wordmark text-2xl tracking-tight text-white">HERE WE GO</span>
+        <span class="hidden sm:inline-block text-[10px] font-semibold tracking-[0.2em] uppercase px-2 py-0.5 rounded bg-white/10 text-zinc-300 border border-white/10">Running Clan</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="copyInviteLink()" id="copy-link-btn" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-200 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          <span id="copy-link-text">Share Link</span>
+        </button>
+        <button onclick="toggleRosterModal()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-black hover:bg-zinc-200 transition flex items-center gap-1.5">
+          <span>Roster</span>
+          <span id="roster-count-badge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-black text-white font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+
+    <!-- Hero Section -->
+    <div class="text-center mb-10">
+      <div class="mx-auto w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-black border border-white/15 flex items-center justify-center p-2.5 mb-6 shadow-2xl sun-glow">
+        <svg viewBox="0 0 500 500" class="w-full h-full animate-sun-slow" id="hero-sun-svg"></svg>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] uppercase tracking-[0.2em] text-zinc-300 mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        Official Member Inscription Open
+      </div>
+      <h1 class="brand-wordmark text-5xl sm:text-7xl text-white leading-none mb-3">
+        HERE WE GO
+      </h1>
+      <p class="text-zinc-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+        Step up to the starting line. Complete your official clan inscription below to join our weekly runs and coffee sessions.
+      </p>
+    </div>
+
+    <!-- Inscription Form Card -->
+    <div id="form-container" class="glass-card rounded-2xl p-6 sm:p-8">
+      <form id="inscription-form" onsubmit="handleFormSubmit(event)" class="space-y-6" novalidate>
+
+        <!-- Step 1: Full Name -->
+        <div>
+          <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+            01. Full Name <span class="text-white">*</span>
+          </label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            required
+            placeholder="e.g. Mohamed Dhia Kheder"
+            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-white transition"
+          />
+          <p id="name-error" class="hidden text-xs text-red-400 mt-1.5">Please enter your full name.</p>
+        </div>
+
+        <!-- Step 2: Gmail Address -->
+        <div>
+          <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+            02. Gmail Address <span class="text-white">*</span>
+          </label>
+          <div class="relative">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="yourname@gmail.com"
+              class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-white transition"
+            />
+          </div>
+          <p id="email-error" class="hidden text-xs text-red-400 mt-1.5">Please enter a valid @gmail.com address.</p>
+        </div>
+
+        <!-- Optional Pace / Pack -->
+        <div>
+          <label for="pacePack" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+            03. Preferred Pace / Pack
+          </label>
+          <select
+            id="pacePack"
+            name="pacePack"
+            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:outline-none focus:border-white transition"
+          >
+            <option value="Social / Coffee Run (5:30 - 6:15 min/km)">Social / Coffee Run (5:30 – 6:15 min/km)</option>
+            <option value="Steady Tempo (4:45 - 5:30 min/km)">Steady Tempo (4:45 – 5:30 min/km)</option>
+            <option value="Gold Pacer / Fast Pack (Under 4:45 min/km)">Gold Pacer / Fast Pack (Under 4:45 min/km)</option>
+            <option value="First-Timer / Just Starting Out">First-Timer / Just Starting Out</option>
+          </select>
+        </div>
+
+        <!-- Step 3: How can you be beneficial in the club -->
+        <div>
+          <label for="contribution" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+            04. How Can You Be Beneficial in the Club? <span class="text-white">*</span>
+          </label>
+          <p class="text-xs text-zinc-400 mb-2.5">
+            Tap quick skills below or tell us what energy, talent, or support you bring to <strong class="text-zinc-200">HERE WE GO</strong>:
+          </p>
+
+          <!-- Quick Skill Tags -->
+          <div class="flex flex-wrap gap-2 mb-3" id="skill-tags">
+            <button type="button" onclick="toggleTag(this, 'Pacing & Route Planning')" class="tag-pill text-xs px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-zinc-300 hover:border-white/40 transition">+ Pacing & Routes</button>
+            <button type="button" onclick="toggleTag(this, 'Photo / Video & Reels')" class="tag-pill text-xs px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-zinc-300 hover:border-white/40 transition">+ Photo / Video</button>
+            <button type="button" onclick="toggleTag(this, 'Vibes & Team Energy')" class="tag-pill text-xs px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-zinc-300 hover:border-white/40 transition">+ Vibes & Energy</button>
+            <button type="button" onclick="toggleTag(this, 'Event Logistics & Hydration')" class="tag-pill text-xs px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-zinc-300 hover:border-white/40 transition">+ Event Logistics</button>
+            <button type="button" onclick="toggleTag(this, 'Warm-Up & Mobility Drills')" class="tag-pill text-xs px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-zinc-300 hover:border-white/40 transition">+ Warm-Up Coaching</button>
+          </div>
+
+          <textarea
+            id="contribution"
+            name="contribution"
+            rows="4"
+            required
+            placeholder="Tell us how you can contribute—whether it's leading a pace group, shooting content, organizing meetups, or bringing unmatched energy every run..."
+            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-white transition resize-none"
+          ></textarea>
+          <p id="contribution-error" class="hidden text-xs text-red-400 mt-1.5">Please share how you can contribute to the club.</p>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          id="submit-btn"
+          class="w-full py-3.5 px-6 rounded-xl bg-white text-black font-bold text-sm uppercase tracking-wider hover:bg-zinc-200 active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-lg"
+        >
+          <span id="submit-btn-text">Complete Inscription</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+
+        <p id="sync-status" class="text-center text-[11px] text-zinc-500">
+          Your inscription generates an instant digital runner pass & syncs with the clan roster.
+        </p>
+      </form>
+    </div>
+
+    <!-- Digital Membership Pass (Shown after submission) -->
+    <div id="pass-container" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/25 relative overflow-hidden">
+        <div class="flex items-center justify-between border-b border-white/10 pb-5 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-black border border-white/20 p-1.5 flex items-center justify-center">
+              <svg viewBox="0 0 500 500" class="w-full h-full" id="pass-sun-svg"></svg>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-emerald-400 font-semibold block">Inscription Confirmed</span>
+              <h2 class="brand-wordmark text-3xl text-white leading-none">HERE WE GO</h2>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] uppercase tracking-widest text-zinc-400 block">Runner ID</span>
+            <span id="pass-id" class="font-mono text-sm font-bold text-white">#HWG-001</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="bg-black/60 border border-white/10 rounded-xl p-3.5">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-400 block mb-1">Member Name</span>
+            <p id="pass-name" class="text-white font-semibold text-base">—</p>
+          </div>
+          <div class="bg-black/60 border border-white/10 rounded-xl p-3.5">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-400 block mb-1">Registered Gmail</span>
+            <p id="pass-email" class="text-zinc-200 text-sm truncate">—</p>
+          </div>
+          <div class="bg-black/60 border border-white/10 rounded-xl p-3.5 sm:col-span-2">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-400 block mb-1">Assigned Pack</span>
+            <p id="pass-pace" class="text-zinc-200 text-sm font-medium">—</p>
+          </div>
+          <div class="bg-black/60 border border-white/10 rounded-xl p-3.5 sm:col-span-2">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-400 block mb-1">Clan Value & Contribution</span>
+            <p id="pass-contribution" class="text-zinc-300 text-sm leading-relaxed">—</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="copyInviteLink()" class="flex-1 py-3 px-4 rounded-xl bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-zinc-200 transition">
+            Invite Another Runner
+          </button>
+          <button onclick="resetForm()" class="py-3 px-4 rounded-xl border border-white/15 bg-white/5 text-zinc-200 font-semibold text-xs uppercase tracking-wider hover:bg-white/10 transition">
+            Register Another Member
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Organizer Roster Modal -->
+  <div id="roster-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden border border-white/20">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="brand-wordmark text-2xl text-white">CLAN INSCRIPTION ROSTER</h3>
+          <p class="text-xs text-zinc-400">Local browser backup & instant CSV export</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportCSV()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-black hover:bg-zinc-200 transition">
+            Export CSV
+          </button>
+          <button onclick="toggleRosterModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 border-b border-white/10">
+        <input
+          type="text"
+          id="roster-search"
+          oninput="renderRoster()"
+          placeholder="Search by name, Gmail, or skill..."
+          class="w-full px-3.5 py-2 rounded-lg bg-black border border-white/15 text-white placeholder-zinc-500 text-xs focus:outline-none focus:border-white"
+        />
+      </div>
+
+      <div id="roster-list" class="p-4 overflow-y-auto space-y-3 flex-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const GOOGLE_SCRIPT_URL = "";
+
+    // Generate the exact 18-ray wavy flame sun SVG path
+    function buildWavySunSVG(targetId) {
+      const svg = document.getElementById(targetId);
+      if (!svg) return;
+      const cx = 250, cy = 250, innerR = 112, outerR = 232, rays = 18;
+      let d = "";
+      for (let i = 0; i < rays; i++) {
+        const a0 = (i * 2 * Math.PI) / rays;
+        const a1 = ((i + 1) * 2 * Math.PI) / rays;
+        const aMid = (a0 + a1) / 2;
+
+        const x0 = cx + innerR * Math.cos(a0);
+        const y0 = cy + innerR * Math.sin(a0);
+
+        const tipAngle = aMid + 0.14;
+        const xTip = cx + outerR * Math.cos(tipAngle);
+        const yTip = cy + outerR * Math.sin(tipAngle);
+
+        const x1 = cx + innerR * Math.cos(a1);
+        const y1 = cy + innerR * Math.sin(a1);
+
+        // S-curve control points for organic flame wave
+        const c1x = cx + (innerR + 48) * Math.cos(a0 - 0.12);
+        const c1y = cy + (innerR + 48) * Math.sin(a0 - 0.12);
+        const c2x = cx + (outerR - 42) * Math.cos(tipAngle + 0.18);
+        const c2y = cy + (outerR - 42) * Math.sin(tipAngle + 0.18);
+
+        const c3x = cx + (outerR - 42) * Math.cos(tipAngle + 0.04);
+        const c3y = cy + (outerR - 42) * Math.sin(tipAngle + 0.04);
+        const c4x = cx + (innerR + 48) * Math.cos(a1 - 0.18);
+        const c4y = cy + (innerR + 48) * Math.sin(a1 - 0.18);
+
+        if (i === 0) d += `M ${x0.toFixed(2)} ${y0.toFixed(2)} `;
+        d += `C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${xTip.toFixed(2)} ${yTip.toFixed(2)} `;
+        d += `C ${c3x.toFixed(2)} ${c3y.toFixed(2)}, ${c4x.toFixed(2)} ${c4y.toFixed(2)}, ${x1.toFixed(2)} ${y1.toFixed(2)} `;
+      }
+      d += "Z";
+      svg.innerHTML = `<path d="${d}" fill="#FFFFFF" />`;
+    }
+
+    ["bg-sun-svg", "nav-sun-svg", "hero-sun-svg", "pass-sun-svg"].forEach(buildWavySunSVG);
+
+    const STORAGE_KEY = "here_we_go_inscriptions_v1";
+
+    function getInscriptions() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveInscription(entry) {
+      const list = getInscriptions();
+      list.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateBadge();
+    }
+
+    function updateBadge() {
+      const count = getInscriptions().length;
+      document.getElementById("roster-count-badge").textContent = count;
+    }
+
+    function toggleTag(btn, label) {
+      btn.classList.toggle("active");
+      const textarea = document.getElementById("contribution");
+      const current = textarea.value.trim();
+      if (btn.classList.contains("active")) {
+        if (!current.includes(label)) {
+          textarea.value = current ? `${current} • ${label}` : `${label}: `;
+        }
+      }
+      textarea.focus();
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const pacePack = document.getElementById("pacePack").value;
+      const contribution = document.getElementById("contribution").value.trim();
+
+      let valid = true;
+      document.getElementById("name-error").classList.toggle("hidden", fullName.length >= 2);
+      if (fullName.length < 2) valid = false;
+
+      const isGmail = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email);
+      document.getElementById("email-error").classList.toggle("hidden", isGmail);
+      if (!isGmail) valid = false;
+
+      document.getElementById("contribution-error").classList.toggle("hidden", contribution.length >= 4);
+      if (contribution.length < 4) valid = false;
+
+      if (!valid) return;
+
+      const submitBtn = document.getElementById("submit-btn");
+      const submitText = document.getElementById("submit-btn-text");
+      submitBtn.disabled = true;
+      submitText.textContent = "Submitting...";
+
+      const existing = getInscriptions();
+      const runnerNumber = String(existing.length + 1).padStart(3, "0");
+      const runnerId = `#HWG-${runnerNumber}`;
+
+      const payload = {
+        id: runnerId,
+        fullName,
+        email,
+        pacePack,
+        contribution,
+        timestamp: new Date().toISOString()
+      };
+
+      // Send to Google Sheet via Apps Script if configured
+      if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("https://")) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.error("Sheet sync error:", err);
+        }
+      }
+
+      saveInscription(payload);
+
+      // Populate Digital Pass
+      document.getElementById("pass-id").textContent = runnerId;
+      document.getElementById("pass-name").textContent = fullName;
+      document.getElementById("pass-email").textContent = email;
+      document.getElementById("pass-pace").textContent = pacePack;
+      document.getElementById("pass-contribution").textContent = contribution;
+
+      document.getElementById("form-container").classList.add("hidden");
+      document.getElementById("pass-container").classList.remove("hidden");
+
+      submitBtn.disabled = false;
+      submitText.textContent = "Complete Inscription";
+    }
+
+    function resetForm() {
+      document.getElementById("inscription-form").reset();
+      document.querySelectorAll(".tag-pill").forEach(b => b.classList.remove("active"));
+      document.getElementById("pass-container").classList.add("hidden");
+      document.getElementById("form-container").classList.remove("hidden");
+    }
+
+    function copyInviteLink() {
+      const url = window.location.href;
+      navigator.clipboard?.writeText(url);
+      const label = document.getElementById("copy-link-text");
+      label.textContent = "Copied!";
+      setTimeout(() => { label.textContent = "Share Link"; }, 2000);
+    }
+
+    function toggleRosterModal() {
+      const modal = document.getElementById("roster-modal");
+      modal.classList.toggle("hidden");
+      if (!modal.classList.contains("hidden")) {
+        renderRoster();
+      }
+    }
+
+    function renderRoster() {
+      const list = getInscriptions();
+      const q = (document.getElementById("roster-search").value || "").toLowerCase();
+      const container = document.getElementById("roster-list");
+
+      const filtered = list.filter(item =>
+        item.fullName.toLowerCase().includes(q) ||
+        item.email.toLowerCase().includes(q) ||
+        item.contribution.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-zinc-500 text-sm">No inscriptions recorded on this device yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="p-3.5 rounded-xl bg-black/70 border border-white/10 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-white text-sm">${escapeHtml(item.fullName)}</span>
+            <span class="font-mono text-xs text-zinc-400">${escapeHtml(item.id)}</span>
+          </div>
+          <div class="text-xs text-zinc-400">${escapeHtml(item.email)} • <span class="text-zinc-300">${escapeHtml(item.pacePack)}</span></div>
+          <p class="text-xs text-zinc-300 pt-1 border-t border-white/5">${escapeHtml(item.contribution)}</p>
+        </div>
+      `).join("");
+    }
+
+    function exportCSV() {
+      const list = getInscriptions();
+      if (!list.length) return alert("No inscriptions to export yet.");
+      const headers = ["Runner ID", "Full Name", "Gmail", "Pace Pack", "Contribution", "Timestamp"];
+      const rows = list.map(i => [i.id, i.fullName, i.email, i.pacePack, i.contribution, i.timestamp]
+        .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "here-we-go-inscriptions.csv";
+      a.click();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    updateBadge();
+  </script>
+</body>
+</html>
